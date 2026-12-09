@@ -2,7 +2,8 @@
 
 ## Project Title & Badges
 
-[https://img.shields.io/badge/Domain-Power_Electronics-0b7285]  [https://img.shields.io/badge/Engineering-Electrical-343a40]  [https://img.shields.io/badge/Component-SCR-0077b6]  [https://img.shields.io/badge/Hardware-PCB-0077b6]
+![Power Electronics](https://img.shields.io/badge/Domain-Power_Electronics-0b7285)  ![Electrical Engineering](https://img.shields.io/badge/Engineering-Electrical-343a40)  ![SCR](https://img.shields.io/badge/Component-SCR-0077b6)  ![PCB](https://img.shields.io/badge/Hardware-PCB-0077b6)
+
 
 ## Overview / Initial Explanation
 
