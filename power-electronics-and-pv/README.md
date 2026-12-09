@@ -1,7 +1,7 @@
 # Power Electronics and Solar PV
 
 - [Solar PV System with Fuzzy-Logic MPPT](solar-pv-mppt-system/README.md) — same TÜBİTAK project, also listed under research.
-- [School Rooftop Solar PV System](school-rooftop-pv-system/README.md)
+- [School Rooftop Solar PV System]([school-rooftop-pv-system/README.md](https://github.com/HassanHatem7/school-rooftop-pv-system.git))
 - [AC-AC Converter with AGC](ac-ac-converter-agc/README.md)
 - [DC-DC Boost Converter](boost-converter/README.md)
 - [DC-DC Buck Converter](buck-converter/README.md)
