@@ -1,9 +1,9 @@
 # ☀️ 50 W Fuzzy Logic MPPT Solar Charge Controller — STM32F407 & 24 V DC-DC Boost Converter (Karabük University)
 
-
-
-
-
+[https://img.shields.io/badge/Tools-MATLAB%2FSimulink_%7C_LTspice_%7C_STM32CubeMX-blue]
+[https://img.shields.io/badge/Hardware-STM32F407VET6_%7C_50W_PV_%7C_24V_Boost-orange]
+[https://img.shields.io/badge/Control-Mamdani_FLC_MPPT_%7C_10kHz_CCM-purple]
+[https://img.shields.io/badge/Tracking_Efficiency-97%25--98%25_%7C_24.11V_Bench_Verified-brightgreen]
 
 ---
 
@@ -61,32 +61,32 @@ This graduate engineering project (Department of Electrical and Electronics Engi
 
 The system architecture couples a `10 kHz` CCM boost power stage with an **STM32F407VET6** digital control loop. Instantaneous PV voltage ($V_{PV}$) and current ($I_{PV}$) are sampled via the onboard `12-bit` ADCs to compute power ($P_{PV} = V_{PV} \cdot I_{PV}$). The **Mamdani Fuzzy Logic Controller** evaluates operating-point variations to output an incremental duty-cycle adjustment ($\Delta D$), which updates **TIM1 Channel 1** (`PA8`) via direct register writes.
 
-
+[https://raw.githubusercontent.com/HassanHatem7/HassanHatem7/main/power-electronics-and-pv/solar-pv-mppt-system/images/boost_converter_closed_loop_block_diagram.png]
 
 ### 1. PV Characteristics & MPPT Control Principle
 Under STC (`1000 W/m²`, `25 °C`), the PV module exhibits a nonlinear P-V curve peaking at `19.10 V` and `2.40 A`. At the Maximum Power Point, the slope $dP/dV = 0$; positive slopes ($dP/dV > 0$) lie in the current region to the left of the MPP, while negative slopes ($dP/dV < 0$) lie in the voltage region to the right.
 
-
-
+[https://raw.githubusercontent.com/HassanHatem7/HassanHatem7/main/power-electronics-and-pv/solar-pv-mppt-system/images/pv_module_iv_pv_curves_stc.png]
+[https://raw.githubusercontent.com/HassanHatem7/HassanHatem7/main/power-electronics-and-pv/solar-pv-mppt-system/images/pv_curve_mppt_operating_regions.png]
 
 ### 2. Mamdani Fuzzy Logic Controller (`FUZZYIM`) Design
 Unlike fixed-step **P&O** (`deltaD = 0.005`), the **Mamdani FLC** dynamically scales $\Delta D$—applying large steps far from the MPP for fast convergence and fine steps near the peak to eliminate steady-state oscillations.
 - **Inference Structure:** `2` normalized inputs (`dPpv`, `dVpv` $\in$ `[-1, 1]`; slope formulation $E, \Delta E$ also documented), `1` output (`output1` / $\Delta D \in$ `[-1, 1]`), `min` AND/implication, `max` OR/aggregation, and **Centroid** defuzzification.
 - **Membership Functions:** `5` overlapping triangular membership functions (`NB`, `NS`, `ZE`, `PS`, `PB`) per variable across a `25`-rule (`5 × 5`) base.
 
-
-
-
-
+[https://raw.githubusercontent.com/HassanHatem7/HassanHatem7/main/power-electronics-and-pv/solar-pv-mppt-system/images/fuzzy_inference_process_diagram.png]
+[https://raw.githubusercontent.com/HassanHatem7/HassanHatem7/main/power-electronics-and-pv/solar-pv-mppt-system/images/flc_vs_po_mppt_flowchart.jpg]
+[https://raw.githubusercontent.com/HassanHatem7/HassanHatem7/main/power-electronics-and-pv/solar-pv-mppt-system/images/flc_membership_functions_dppv.png]
+[https://raw.githubusercontent.com/HassanHatem7/HassanHatem7/main/power-electronics-and-pv/solar-pv-mppt-system/images/flc_3d_control_surface.png]
 
 ### 3. STM32 Firmware & Hardware PCB Implementation
 PWM generation is implemented using bare-metal register configuration on **TIM1_CH1** (`PA8`) clocked from the `16 MHz` internal HSI oscillator (`PSC = 0`, `ARR = 1599`, `f_PWM = 10 kHz`). The power stage was captured in schematic form and routed onto a single-layer prototype PCB with dedicated `PV+/PV-`, `Vout+/GND`, and `PWM` terminals.
 
-
-
-
-
-
+[https://raw.githubusercontent.com/HassanHatem7/HassanHatem7/main/power-electronics-and-pv/solar-pv-mppt-system/images/stm32_clock_configuration_16mhz.png]
+[https://raw.githubusercontent.com/HassanHatem7/HassanHatem7/main/power-electronics-and-pv/solar-pv-mppt-system/images/stm32_tim1_pwm_pinout_config.png]
+[https://raw.githubusercontent.com/HassanHatem7/HassanHatem7/main/power-electronics-and-pv/solar-pv-mppt-system/images/boost_converter_pcb_schematic.png]
+[https://raw.githubusercontent.com/HassanHatem7/HassanHatem7/main/power-electronics-and-pv/solar-pv-mppt-system/images/boost_converter_pcb_layout_labeled.png]
+[https://raw.githubusercontent.com/HassanHatem7/HassanHatem7/main/power-electronics-and-pv/solar-pv-mppt-system/images/boost_converter_pcb_3d_render.png]
 
 ---
 
@@ -104,10 +104,10 @@ Both algorithms were modeled in **MATLAB/Simulink** (`50 µs` discrete step) und
 | **Rapid Irradiance Transients** | Prone to temporary wrong-direction drift | **Instant adaptation via variable $\Delta D$** |
 | **Computational Overhead** | Low (simple conditional logic) | Moderate (requires MCU with FPU, e.g., **STM32F407**) |
 
-
-
-
-
+[https://raw.githubusercontent.com/HassanHatem7/HassanHatem7/main/power-electronics-and-pv/solar-pv-mppt-system/images/simulink_po_mppt_model.png]
+[https://raw.githubusercontent.com/HassanHatem7/HassanHatem7/main/power-electronics-and-pv/solar-pv-mppt-system/images/simulink_po_mppt_waveforms.png]
+[https://raw.githubusercontent.com/HassanHatem7/HassanHatem7/main/power-electronics-and-pv/solar-pv-mppt-system/images/simulink_flc_mppt_model.png]
+[https://raw.githubusercontent.com/HassanHatem7/HassanHatem7/main/power-electronics-and-pv/solar-pv-mppt-system/images/simulink_flc_mppt_waveforms.png]
 
 > **Simulation Note:** In the preliminary `10 Ω` Simulink test bench (`1000 W/m²`, `25 °C`), the FLC model stabilized smoothly at `Vout = 12.01 V`, `Iout = 1.201 A`, and `Pout = 14.43 W` (`Vpv = 7.406 V`, `Ipv = 2.547 A`, `Ppv = 18.86 W`) with negligible ripple after `< 0.05 s` settling. Full `24 V` closed-loop impedance-matched Simulink tuning is scheduled for the post-midterm phase.
 
@@ -121,8 +121,8 @@ Both algorithms were modeled in **MATLAB/Simulink** (`50 µs` discrete step) und
 | `6.0 V` | `75%` (`0.75`) | `23.1 V` | Higher startup ringing (`~32 V` peak), settles by `~60 ms` |
 | `3.0 V` | `89%` (`0.89`) | `24.6 V` | Notable transient peak (`~29 V` at `t < 30 ms`), stable thereafter |
 
-
-
+[https://raw.githubusercontent.com/HassanHatem7/HassanHatem7/main/power-electronics-and-pv/solar-pv-mppt-system/images/ltspice_boost_sim_vin_6v_d75.jpg]
+[https://raw.githubusercontent.com/HassanHatem7/HassanHatem7/main/power-electronics-and-pv/solar-pv-mppt-system/images/ltspice_boost_sim_vin_3v_d89.jpg]
 
 ### 3. Open-Loop Hardware Bench Verification
 
@@ -145,7 +145,7 @@ The manually etched single-layer PCB prototype was verified on the bench in open
 
 ## 📂 Repository Structure & Downloads
 
-* 📄 **[Download Full Project Report (PDF)](https://www.google.com/search?q=files/GRADUATE_PROJECT_MIDTERM_PROGRESS_REPORT.pdf)**
+* 📄 **[Download Full Project Report (PDF)](files/GRADUATE_PROJECT_MIDTERM_PROGRESS_REPORT.pdf)**
 * 🖼️ **`images/`** - System block diagrams, PV I-V/P-V curves, FLC vs. P&O flowcharts, membership functions, 3D fuzzy control surface, MATLAB/Simulink models & waveforms, LTspice transient plots, STM32CubeMX clock/TIM1 screenshots, and PCB schematic/2D/3D renders.
 * 📂 **`files/`** - Graduate Project Midterm Progress Report (`.pdf`) and FLC MPPT Technical Report (`.docx`).
 
@@ -153,5 +153,4 @@ The manually etched single-layer PCB prototype was verified on the bench in open
 
 ### Missing / Pending Values (`[TBD]`)
 - Closed-loop experimental hardware tracking efficiency, settling time, and measured output-voltage ripple under live solar irradiance (scheduled for the post-midterm hardware integration phase).
-
 
